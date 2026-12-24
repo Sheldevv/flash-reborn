@@ -121,7 +121,7 @@ int main(int argc, char** argv) {
         if (request.targetId.empty()) request.targetId = "linux-x86_64";
         request.outputDir = outDir.empty() ? (fbrPath.parent_path() / "dist") : fs::absolute(fs::path(outDir), ec);
         request.runBuild = runBuild;
-        if (!runtimeDir.empty()) request.runtimeDir = fs::absolute(fs::path(runtimeDir), ec);
+        if (!runtimeDir.empty()) request.runtimeDir = fs::absolute(fs::path(runtimeDir), ec).string();
     }
 
     const fbr::exporting::ExportResult result = fbr::exporting::exportProject(project, request);
