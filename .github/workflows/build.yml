@@ -1,0 +1,403 @@
+name: Build and Release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_VERSION: '0.1.0'
+  QT_VERSION: '6.8.3'
+  XMAKE_VERSION: '2.9.9'
+  HAXE_VERSION: '4.3.7'
+
+jobs:
+  # Linux x86_64: Studio, all unit tests, a real HTML5 export build, the web demo
+  # artifact, and the Studio artifact.
+  linux-x86_64:
+    name: Linux x86_64 (Studio, tests, Web)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          cache: true
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: ${{ env.XMAKE_VERSION }}
+
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: ${{ env.HAXE_VERSION }}
+
+      - name: Install Haxe libraries
+        run: |
+          haxelib --quiet install lime 8.3.2
+          haxelib --quiet install openfl 9.5.2
+          haxelib --quiet install flixel 6.2.1
+
+      - name: Configure and build (release)
+        run: |
+          xmake f -y -m release --qt="$QT_ROOT_DIR"
+          xmake -j"$(nproc)"
+
+      - name: Build test binaries
+        run: |
+          for target in test_core test_scripting test_plugins test_export; do
+            xmake -j"$(nproc)" "$target"
+          done
+
+      - name: Run tests (includes a real HTML5 export build)
+        run: |
+          ./build/linux/x86_64/release/test_core
+          ./build/linux/x86_64/release/test_scripting
+          ./build/linux/x86_64/release/test_plugins
+          FBR_REAL_BUILD=1 ./build/linux/x86_64/release/test_export
+
+      - name: Headless Studio smoke test
+        run: |
+          export QT_QPA_PLATFORM=offscreen
+          export QT_QPA_PLATFORM_PLUGIN_PATH="$QT_ROOT_DIR/plugins/platforms"
+          ./build/linux/x86_64/release/fbr_studio --demo --theme dark --screenshot /tmp/studio.png
+          test -s /tmp/studio.png
+
+      - name: Export web demo (fbr_cli + Lime HTML5 build)
+        run: |
+          ./build/linux/x86_64/release/fbr_cli export examples/haxe_script.fbr --target web --out dist/web
+
+      - name: Package Studio (Linux x86_64)
+        run: |
+          PKG=dist/package/flashreborn-studio-linux-x86_64
+          mkdir -p "$PKG"
+          cp build/linux/x86_64/release/fbr_studio "$PKG/"
+          cp -r resources "$PKG/"
+          cp README.md LICENSE "$PKG/"
+          cat > "$PKG/RUN.txt" <<'EOF'
+          Flash: Reborn Studio (Linux x86_64)
+          Run: ./fbr_studio --demo
+          Requires a Qt 6 runtime (Qt 6.8 or compatible) with the xcb platform plugin.
+          On Ubuntu 24.04: sudo apt-get install libqt6widgets6 libqt6gui6 libqt6core6 \
+            libxcb-cursor0 libxkbcommon-x11-0 libgl1
+          EOF
+          tar -C dist/package -czf dist/flashreborn-studio-linux-x86_64.tar.gz flashreborn-studio-linux-x86_64
+
+      - name: Package web demo (HTML5)
+        run: |
+          WEB_DIR=$(find dist/web -type d -path "*/bin/html5/bin" | head -n 1)
+          test -n "$WEB_DIR"
+          test -f "$WEB_DIR/index.html"
+          (cd "$WEB_DIR" && zip -r "$GITHUB_WORKSPACE/dist/flashreborn-web-html5.zip" .)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashreborn-studio-linux-x86_64
+          path: dist/flashreborn-studio-linux-x86_64.tar.gz
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashreborn-web-html5
+          path: dist/flashreborn-web-html5.zip
+          if-no-files-found: error
+
+  # Linux arm64: Qt 6.8.3 has an arm64 kit, but Xmake has no Linux arm64 binary
+  # release, so Xmake is built from its full source tarball on the arm64 runner.
+  linux-arm64:
+    name: Linux arm64 (Studio)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libgl1-mesa-dev libxkbcommon-dev \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 \
+            libxcb-shape0 libxcb-xinerama0
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux_arm64
+          target: desktop
+          arch: linux_gcc_arm64
+          cache: true
+
+      - name: Build Xmake from source (no Linux arm64 prebuilt)
+        run: |
+          curl -fsSL -o /tmp/xmake.tar.gz \
+            "https://github.com/xmake-io/xmake/releases/download/v${XMAKE_VERSION}/xmake-v${XMAKE_VERSION}.tar.gz"
+          tar -xzf /tmp/xmake.tar.gz -C /tmp
+          cd "/tmp/xmake-${XMAKE_VERSION}"
+          ./configure
+          make -j"$(nproc)"
+          sudo make install
+          xmake --version
+
+      - name: Configure and build (release)
+        run: |
+          xmake f -y -m release --qt="$QT_ROOT_DIR"
+          xmake -j"$(nproc)"
+
+      - name: Build test binaries
+        run: |
+          for target in test_core test_scripting test_plugins test_export; do
+            xmake -j"$(nproc)" "$target"
+          done
+
+      - name: Run tests
+        run: |
+          BIN_DIR=$(dirname "$(find build/linux -type f -name fbr_studio | head -n 1)")
+          test -n "$BIN_DIR"
+          "$BIN_DIR/test_core"
+          "$BIN_DIR/test_scripting"
+          "$BIN_DIR/test_plugins"
+          "$BIN_DIR/test_export"
+
+      - name: Package Studio (Linux arm64)
+        run: |
+          BIN=$(find build/linux -type f -name fbr_studio | head -n 1)
+          test -n "$BIN"
+          PKG=dist/package/flashreborn-studio-linux-arm64
+          mkdir -p "$PKG"
+          cp "$BIN" "$PKG/"
+          cp -r resources "$PKG/"
+          cp README.md LICENSE "$PKG/"
+          cat > "$PKG/RUN.txt" <<'EOF'
+          Flash: Reborn Studio (Linux arm64)
+          Run: ./fbr_studio --demo
+          Requires a Qt 6 runtime (Qt 6.8 or compatible) for arm64 with the xcb platform plugin.
+          EOF
+          tar -C dist/package -czf dist/flashreborn-studio-linux-arm64.tar.gz flashreborn-studio-linux-arm64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashreborn-studio-linux-arm64
+          path: dist/flashreborn-studio-linux-arm64.tar.gz
+          if-no-files-found: error
+
+  # Windows x86_64: MSVC 2022 + Qt 6.8.3 (msvc2022_64), Qt DLLs deployed with windeployqt.
+  windows-x86_64:
+    name: Windows x86_64 (Studio)
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          cache: true
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: ${{ env.XMAKE_VERSION }}
+
+      - name: Configure and build (release)
+        run: |
+          $qt = $env:QT_ROOT_DIR
+          xmake f -y -m release --toolchain=msvc "--qt=$qt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          xmake -j2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build test binaries
+        run: |
+          foreach ($target in @("test_core", "test_scripting", "test_plugins", "test_export")) {
+            xmake -j2 $target
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run tests
+        run: |
+          foreach ($target in @("test_core", "test_scripting", "test_plugins", "test_export")) {
+            $exe = "build/windows/x64/release/$target.exe"
+            if (!(Test-Path $exe)) {
+              $exe = (Get-ChildItem -Recurse build -Filter "$target.exe" | Select-Object -First 1).FullName
+            }
+            if (!(Test-Path $exe)) { throw "$target.exe not found" }
+            & $exe
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Package Studio (Windows x86_64)
+        run: |
+          $exe = "build/windows/x64/release/fbr_studio.exe"
+          if (!(Test-Path $exe)) {
+            $exe = (Get-ChildItem -Recurse build -Filter fbr_studio.exe | Select-Object -First 1).FullName
+          }
+          if (!(Test-Path $exe)) { throw "fbr_studio.exe not found" }
+          $pkg = "dist/flashreborn-studio-windows-x86_64"
+          New-Item -ItemType Directory -Force -Path $pkg | Out-Null
+          Copy-Item $exe $pkg
+          Copy-Item -Recurse resources "$pkg/resources"
+          Copy-Item README.md, LICENSE $pkg
+          & "$env:QT_ROOT_DIR\bin\windeployqt.exe" --release --no-translations --no-opengl-sw --no-system-d3d-compiler "$pkg\fbr_studio.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "$pkg\*" -DestinationPath "dist/flashreborn-studio-windows-x86_64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashreborn-studio-windows-x86_64
+          path: dist/flashreborn-studio-windows-x86_64.zip
+          if-no-files-found: error
+
+  # macOS: Qt 6.8.3 clang_64 kit (universal) on an Intel runner (macos-15-intel)
+  # and an Apple Silicon runner (macos-15); Qt is deployed with macdeployqt.
+  macos:
+    name: macOS ${{ matrix.arch }} (Studio)
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x86_64
+          - runner: macos-15
+            arch: arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: desktop
+          arch: clang_64
+          cache: true
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: ${{ env.XMAKE_VERSION }}
+
+      - name: Configure and build (release)
+        run: |
+          xmake f -y -m release --qt="$QT_ROOT_DIR"
+          xmake -j3
+
+      - name: Build test binaries
+        run: |
+          for target in test_core test_scripting test_plugins test_export; do
+            xmake -j3 "$target"
+          done
+
+      - name: Run tests
+        run: |
+          BIN_DIR=$(dirname "$(find build -type f -name test_core | head -n 1)")
+          test -n "$BIN_DIR"
+          "$BIN_DIR/test_core"
+          "$BIN_DIR/test_scripting"
+          "$BIN_DIR/test_plugins"
+          "$BIN_DIR/test_export"
+
+      - name: Package Studio (macOS ${{ matrix.arch }})
+        run: |
+          mkdir -p dist
+          APP=$(find build -maxdepth 6 -type d -name "fbr_studio.app" | head -n 1)
+          if [ -n "$APP" ]; then
+            "$QT_ROOT_DIR/bin/macdeployqt" "$APP" -always-overwrite
+            mkdir -p dist/bundle
+            cp -R "$APP" dist/bundle/
+            ditto -c -k --keepParent "dist/bundle/fbr_studio.app" "dist/flashreborn-studio-macos-${{ matrix.arch }}.zip"
+          else
+            BIN=$(find build -type f -name fbr_studio | head -n 1)
+            test -n "$BIN"
+            zip -j "dist/flashreborn-studio-macos-${{ matrix.arch }}.zip" "$BIN"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashreborn-studio-macos-${{ matrix.arch }}
+          path: dist/flashreborn-studio-macos-${{ matrix.arch }}.zip
+          if-no-files-found: error
+
+  # Release: runs when every build job succeeds on main, on v* tags, by manual
+  # dispatch, or on a branch commit whose message contains "[release]". The release
+  # tag is the pushed tag, or v<PROJECT_VERSION>. If the release already exists it is
+  # left unchanged.
+  release:
+    name: GitHub Release
+    needs: [linux-x86_64, linux-arm64, windows-x86_64, macos]
+    if: >-
+      github.event_name != 'pull_request' &&
+      (startsWith(github.ref, 'refs/tags/v') ||
+       github.ref == 'refs/heads/main' ||
+       github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[release]'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List artifacts
+        run: ls -lh dist
+
+      - name: Check existing release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="v${PROJECT_VERSION}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=yes" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already exists; nothing to do."
+          else
+            echo "exists=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub release
+        if: steps.check.outputs.exists == 'no'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.check.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Flash: Reborn ${{ steps.check.outputs.tag }}"
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: dist/*
+          body: |
+            Flash: Reborn ${{ steps.check.outputs.tag }} — automated build from the GitHub Actions workflow.
+
+            | Asset | Contents |
+            | --- | --- |
+            | `flashreborn-studio-linux-x86_64.tar.gz` | Studio for Linux x86_64 (needs a Qt 6 runtime, see RUN.txt) |
+            | `flashreborn-studio-linux-arm64.tar.gz` | Studio for Linux arm64 (needs a Qt 6 runtime, see RUN.txt) |
+            | `flashreborn-studio-windows-x86_64.zip` | Studio for Windows x86_64 (Qt libraries bundled) |
+            | `flashreborn-studio-macos-x86_64.zip` | Studio app bundle for macOS Intel (Qt libraries bundled) |
+            | `flashreborn-studio-macos-arm64.zip` | Studio app bundle for macOS Apple Silicon (Qt libraries bundled) |
+            | `flashreborn-web-html5.zip` | Haxe Script example exported as a static HTML5 site (unzip and serve) |
+
+            Native Haxe/Lime targets (Windows, macOS, Linux desktop, Android, iOS) are generated by the exporter but are not built in this workflow; only the HTML5 player is built.

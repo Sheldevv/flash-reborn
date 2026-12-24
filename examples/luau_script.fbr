@@ -1,0 +1,442 @@
+{
+  "assets": [],
+  "export": {
+    "defaultTargetId": "linux-x86_64",
+    "targets": [
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "windows-x86_64",
+        "name": "Windows x86_64",
+        "platform": "windows",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "linux-x86_64",
+        "name": "Linux x86_64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "linux-aarch64",
+        "name": "Linux aarch64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "macos-x86_64",
+        "name": "macOS x86_64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "macos-arm64",
+        "name": "macOS arm64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "any",
+        "enabled": true,
+        "id": "web",
+        "name": "Web (HTML5)",
+        "platform": "web",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "android-arm64",
+        "name": "Android arm64",
+        "platform": "android",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "ios-arm64",
+        "name": "iOS arm64",
+        "platform": "ios",
+        "settings": {}
+      }
+    ]
+  },
+  "format": "flashreborn",
+  "frameRate": 24,
+  "meta": {
+    "author": "Flash: Reborn examples",
+    "createdAt": "2026-12-24T03:12:38Z",
+    "description": "Example project shipped with Flash: Reborn.",
+    "id": "proj_6550f2b1",
+    "modifiedAt": "2026-12-24T03:12:38Z",
+    "name": "Luau Script"
+  },
+  "runtime": {
+    "backend": "haxe-flixel",
+    "entrySceneId": "scene_c97d6395",
+    "viewportHeight": 0,
+    "viewportWidth": 0,
+    "windowTitle": ""
+  },
+  "scenes": [
+    {
+      "background": "#101826",
+      "guides": [],
+      "height": 400,
+      "id": "scene_c97d6395",
+      "layers": [
+        {
+          "id": "layer_47057533",
+          "locked": false,
+          "name": "Titles",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "id": "obj_81b771fc",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 50.4,
+                    "boxWidth": 540,
+                    "color": "#eef4ff",
+                    "content": "Luau Script",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 28,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 42
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_2ae8a696",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 23.400000000000002,
+                    "boxWidth": 560,
+                    "color": "#8fb7ff",
+                    "content": "Pulse.luau targets native (cpp) builds through hxluau",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 13,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 74
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_3483a691",
+          "locked": false,
+          "name": "Hero",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4ad9a4",
+                    "color2": "#1f8f66",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_33a75b21",
+                  "name": "Orb",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 40,
+                              "inY": -22.091389993231758,
+                              "outX": 40,
+                              "outY": 22.091389993231758,
+                              "x": 40,
+                              "y": 0
+                            },
+                            {
+                              "inX": 22.091389993231758,
+                              "inY": 40,
+                              "outX": -22.091389993231758,
+                              "outY": 40,
+                              "x": 0,
+                              "y": 40
+                            },
+                            {
+                              "inX": -40,
+                              "inY": 22.091389993231758,
+                              "outX": -40,
+                              "outY": -22.091389993231758,
+                              "x": -40,
+                              "y": 0
+                            },
+                            {
+                              "inX": -22.091389993231758,
+                              "inY": -40,
+                              "outX": 22.091389993231758,
+                              "outY": -40,
+                              "x": 0,
+                              "y": -40
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#d7fff0",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 220
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#4a90d9",
+                    "color2": "#1f4e79",
+                    "type": "none"
+                  },
+                  "id": "obj_c68c0179",
+                  "name": "Ring",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 66,
+                              "inY": -36.450793488832375,
+                              "outX": 66,
+                              "outY": 36.450793488832346,
+                              "x": 66,
+                              "y": 0
+                            },
+                            {
+                              "inX": 36.450793488832346,
+                              "inY": 66,
+                              "outX": -36.450793488832346,
+                              "outY": 66,
+                              "x": 0,
+                              "y": 66
+                            },
+                            {
+                              "inX": -66,
+                              "inY": 36.450793488832346,
+                              "outX": -66,
+                              "outY": -36.450793488832375,
+                              "x": -66,
+                              "y": 0
+                            },
+                            {
+                              "inX": -36.450793488832346,
+                              "inY": -66,
+                              "outX": 36.450793488832346,
+                              "outY": -66,
+                              "x": 0,
+                              "y": -66
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#4fd1a1",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 3
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 220
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_b4817c27",
+          "locked": false,
+          "name": "Backdrop",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#142b2a",
+                    "color2": "#0d1b1e",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_14a0aaa2",
+                  "name": "Card",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -283.94112549695427,
+                              "inY": -182,
+                              "x": -274,
+                              "y": -182
+                            },
+                            {
+                              "outX": 283.9411254969543,
+                              "outY": -182,
+                              "x": 274,
+                              "y": -182
+                            },
+                            {
+                              "inX": 292,
+                              "inY": -173.94112549695427,
+                              "x": 292,
+                              "y": -164
+                            },
+                            {
+                              "outX": 292,
+                              "outY": 173.94112549695427,
+                              "x": 292,
+                              "y": 164
+                            },
+                            {
+                              "inX": 283.9411254969543,
+                              "inY": 182,
+                              "x": 274,
+                              "y": 182
+                            },
+                            {
+                              "outX": -283.94112549695427,
+                              "outY": 182,
+                              "x": -274,
+                              "y": 182
+                            },
+                            {
+                              "inX": -292,
+                              "inY": 173.94112549695427,
+                              "x": -292,
+                              "y": 164
+                            },
+                            {
+                              "outX": -292,
+                              "outY": -173.94112549695427,
+                              "x": -292,
+                              "y": -164
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#28514b",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 200
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Main",
+      "scriptId": "",
+      "width": 640
+    }
+  ],
+  "schemaVersion": 1,
+  "scripts": [
+    {
+      "id": "pulse01",
+      "language": "luau",
+      "name": "Pulse.luau",
+      "sceneId": "",
+      "source": "-- Flash: Reborn Luau script. The exporter writes the source as <id>.luau and\n-- copies it into the Luau runtime folder. Luau needs a native (cpp) Lime target\n-- with hxluau; HTML5 builds report that Luau is unavailable.\nlocal time = 0.0\n\nfunction onStart()\n    log(\"Pulse.luau started\")\nend\n\nfunction onUpdate(dt)\n    time = time + dt\n    if exists(\"Orb\") then\n        setProperty(\"Orb\", \"alpha\", 0.55 + 0.45 * math.sin(time * 3.0))\n    end\n    if exists(\"Ring\") then\n        setProperty(\"Ring\", \"rotation\", time * 40.0)\n    end\nend\n",
+      "targetObjectId": "obj_33a75b21"
+    }
+  ],
+  "symbols": [],
+  "visualScripts": []
+}

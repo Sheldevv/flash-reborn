@@ -1,0 +1,907 @@
+{
+  "assets": [],
+  "export": {
+    "defaultTargetId": "linux-x86_64",
+    "targets": [
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "windows-x86_64",
+        "name": "Windows x86_64",
+        "platform": "windows",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "linux-x86_64",
+        "name": "Linux x86_64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "linux-aarch64",
+        "name": "Linux aarch64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "macos-x86_64",
+        "name": "macOS x86_64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "macos-arm64",
+        "name": "macOS arm64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "any",
+        "enabled": true,
+        "id": "web",
+        "name": "Web (HTML5)",
+        "platform": "web",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "android-arm64",
+        "name": "Android arm64",
+        "platform": "android",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "ios-arm64",
+        "name": "iOS arm64",
+        "platform": "ios",
+        "settings": {}
+      }
+    ]
+  },
+  "format": "flashreborn",
+  "frameRate": 24,
+  "meta": {
+    "author": "Flash: Reborn examples",
+    "createdAt": "2026-12-24T03:12:38Z",
+    "description": "Example project shipped with Flash: Reborn.",
+    "id": "proj_507bc797",
+    "modifiedAt": "2026-12-24T03:12:38Z",
+    "name": "Interactive Button"
+  },
+  "runtime": {
+    "backend": "haxe-flixel",
+    "entrySceneId": "scene_ba8705e9",
+    "viewportHeight": 0,
+    "viewportWidth": 0,
+    "windowTitle": ""
+  },
+  "scenes": [
+    {
+      "background": "#0f1722",
+      "guides": [],
+      "height": 400,
+      "id": "scene_ba8705e9",
+      "layers": [
+        {
+          "id": "layer_0503459f",
+          "locked": false,
+          "name": "UI",
+          "spans": [
+            {
+              "length": 12,
+              "objects": [
+                {
+                  "id": "obj_ad657520",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 50.4,
+                    "boxWidth": 540,
+                    "color": "#eef4ff",
+                    "content": "Interactive Button",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 28,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 62
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_3611be68",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 23.400000000000002,
+                    "boxWidth": 560,
+                    "color": "#8fb7ff",
+                    "content": "A Button symbol (Up / Over / Down / Disabled) with an event sheet",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 13,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 96
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_b54ebbee",
+                  "name": "Hint",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 25.2,
+                    "boxWidth": 400,
+                    "color": "#a8c6f5",
+                    "content": "Click PLAY or press Enter",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 14,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 318
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_af57cc77",
+          "locked": false,
+          "name": "Button",
+          "spans": [
+            {
+              "length": 12,
+              "objects": [
+                {
+                  "height": 64,
+                  "id": "obj_faa13a9c",
+                  "instanceName": "",
+                  "name": "PlayButton",
+                  "symbolId": "sym_a950a9c4",
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 204
+                  },
+                  "type": "instance",
+                  "width": 200
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_4af75369",
+          "locked": false,
+          "name": "Backdrop",
+          "spans": [
+            {
+              "length": 12,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#1b2b47",
+                    "color2": "#101a2e",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_e49d0267",
+                  "name": "Card",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -275.94112549695427,
+                              "inY": -178,
+                              "x": -266,
+                              "y": -178
+                            },
+                            {
+                              "outX": 275.9411254969543,
+                              "outY": -178,
+                              "x": 266,
+                              "y": -178
+                            },
+                            {
+                              "inX": 284,
+                              "inY": -169.94112549695427,
+                              "x": 284,
+                              "y": -160
+                            },
+                            {
+                              "outX": 284,
+                              "outY": 169.94112549695427,
+                              "x": 284,
+                              "y": 160
+                            },
+                            {
+                              "inX": 275.9411254969543,
+                              "inY": 178,
+                              "x": 266,
+                              "y": 178
+                            },
+                            {
+                              "outX": -275.94112549695427,
+                              "outY": 178,
+                              "x": -266,
+                              "y": 178
+                            },
+                            {
+                              "inX": -284,
+                              "inY": 169.94112549695427,
+                              "x": -284,
+                              "y": 160
+                            },
+                            {
+                              "outX": -284,
+                              "outY": -169.94112549695427,
+                              "x": -284,
+                              "y": -160
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#2c4264",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 200
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Main",
+      "scriptId": "",
+      "width": 640
+    }
+  ],
+  "schemaVersion": 1,
+  "scripts": [],
+  "symbols": [
+    {
+      "height": 64,
+      "id": "sym_a950a9c4",
+      "layers": [
+        {
+          "id": "layer_016b7420",
+          "locked": false,
+          "name": "Label",
+          "spans": [
+            {
+              "label": "states",
+              "length": 4,
+              "objects": [
+                {
+                  "id": "obj_808eecd6",
+                  "name": "Label",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 43.2,
+                    "boxWidth": 180,
+                    "color": "#ffffff",
+                    "content": "PLAY",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 24,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_82a46a44",
+          "locked": false,
+          "name": "Background",
+          "spans": [
+            {
+              "label": "up",
+              "length": 1,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#3d82d8",
+                    "color2": "#2a63ad",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_d18a292c",
+                  "name": "Background",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -93.73198649763111,
+                              "inY": -32,
+                              "x": -86,
+                              "y": -32
+                            },
+                            {
+                              "outX": 93.73198649763111,
+                              "outY": -32,
+                              "x": 86,
+                              "y": -32
+                            },
+                            {
+                              "inX": 100,
+                              "inY": -25.73198649763111,
+                              "x": 100,
+                              "y": -18
+                            },
+                            {
+                              "outX": 100,
+                              "outY": 25.73198649763111,
+                              "x": 100,
+                              "y": 18
+                            },
+                            {
+                              "inX": 93.73198649763111,
+                              "inY": 32,
+                              "x": 86,
+                              "y": 32
+                            },
+                            {
+                              "outX": -93.73198649763111,
+                              "outY": 32,
+                              "x": -86,
+                              "y": 32
+                            },
+                            {
+                              "inX": -100,
+                              "inY": 25.73198649763111,
+                              "x": -100,
+                              "y": 18
+                            },
+                            {
+                              "outX": -100,
+                              "outY": -25.73198649763111,
+                              "x": -100,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#9fc4ff",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            },
+            {
+              "label": "over",
+              "length": 1,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#5a9bea",
+                    "color2": "#3d82d8",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_d18a292c",
+                  "name": "Background",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -93.73198649763111,
+                              "inY": -32,
+                              "x": -86,
+                              "y": -32
+                            },
+                            {
+                              "outX": 93.73198649763111,
+                              "outY": -32,
+                              "x": 86,
+                              "y": -32
+                            },
+                            {
+                              "inX": 100,
+                              "inY": -25.73198649763111,
+                              "x": 100,
+                              "y": -18
+                            },
+                            {
+                              "outX": 100,
+                              "outY": 25.73198649763111,
+                              "x": 100,
+                              "y": 18
+                            },
+                            {
+                              "inX": 93.73198649763111,
+                              "inY": 32,
+                              "x": 86,
+                              "y": 32
+                            },
+                            {
+                              "outX": -93.73198649763111,
+                              "outY": 32,
+                              "x": -86,
+                              "y": 32
+                            },
+                            {
+                              "inX": -100,
+                              "inY": 25.73198649763111,
+                              "x": -100,
+                              "y": 18
+                            },
+                            {
+                              "outX": -100,
+                              "outY": -25.73198649763111,
+                              "x": -100,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#ffffff",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 1,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            },
+            {
+              "label": "down",
+              "length": 1,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#1f4f99",
+                    "color2": "#1f4e79",
+                    "type": "solid"
+                  },
+                  "id": "obj_d18a292c",
+                  "name": "Background",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -93.73198649763111,
+                              "inY": -32,
+                              "x": -86,
+                              "y": -32
+                            },
+                            {
+                              "outX": 93.73198649763111,
+                              "outY": -32,
+                              "x": 86,
+                              "y": -32
+                            },
+                            {
+                              "inX": 100,
+                              "inY": -25.73198649763111,
+                              "x": 100,
+                              "y": -18
+                            },
+                            {
+                              "outX": 100,
+                              "outY": 25.73198649763111,
+                              "x": 100,
+                              "y": 18
+                            },
+                            {
+                              "inX": 93.73198649763111,
+                              "inY": 32,
+                              "x": 86,
+                              "y": 32
+                            },
+                            {
+                              "outX": -93.73198649763111,
+                              "outY": 32,
+                              "x": -86,
+                              "y": 32
+                            },
+                            {
+                              "inX": -100,
+                              "inY": 25.73198649763111,
+                              "x": -100,
+                              "y": 18
+                            },
+                            {
+                              "outX": -100,
+                              "outY": -25.73198649763111,
+                              "x": -100,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#9fc4ff",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 0,
+                    "y": 2
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 2,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            },
+            {
+              "label": "disabled",
+              "length": 1,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#3a4250",
+                    "color2": "#1f4e79",
+                    "type": "solid"
+                  },
+                  "id": "obj_d18a292c",
+                  "name": "Background",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -93.73198649763111,
+                              "inY": -32,
+                              "x": -86,
+                              "y": -32
+                            },
+                            {
+                              "outX": 93.73198649763111,
+                              "outY": -32,
+                              "x": 86,
+                              "y": -32
+                            },
+                            {
+                              "inX": 100,
+                              "inY": -25.73198649763111,
+                              "x": 100,
+                              "y": -18
+                            },
+                            {
+                              "outX": 100,
+                              "outY": 25.73198649763111,
+                              "x": 100,
+                              "y": 18
+                            },
+                            {
+                              "inX": 93.73198649763111,
+                              "inY": 32,
+                              "x": 86,
+                              "y": 32
+                            },
+                            {
+                              "outX": -93.73198649763111,
+                              "outY": 32,
+                              "x": -86,
+                              "y": 32
+                            },
+                            {
+                              "inX": -100,
+                              "inY": 25.73198649763111,
+                              "x": -100,
+                              "y": 18
+                            },
+                            {
+                              "outX": -100,
+                              "outY": -25.73198649763111,
+                              "x": -100,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#566074",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 3,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "PlayButton",
+      "type": "button",
+      "width": 200
+    }
+  ],
+  "visualScripts": [
+    {
+      "blocks": [],
+      "eventSheet": {
+        "groups": [
+          {
+            "enabled": true,
+            "name": "Input",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Button clicked!\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "scaleX",
+                    "target": "PlayButton",
+                    "type": "setProperty",
+                    "value": "1.08"
+                  },
+                  {
+                    "op": "=",
+                    "property": "scaleY",
+                    "target": "PlayButton",
+                    "type": "setProperty",
+                    "value": "1.08"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "PlayButton",
+                    "type": "objectClicked",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Enter pressed\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "play",
+                    "type": "emit",
+                    "value": "\"clicked\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Enter",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          },
+          {
+            "enabled": true,
+            "name": "Messages",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "set",
+                    "value": "1"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Game started\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "play",
+                    "type": "message",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": "vs_fbda4515",
+      "kind": "eventSheet",
+      "links": [],
+      "name": "ButtonEvents",
+      "nodes": [],
+      "sceneId": "",
+      "targetObjectId": "",
+      "variables": [
+        {
+          "initial": "0",
+          "name": "started"
+        }
+      ]
+    }
+  ]
+}

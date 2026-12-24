@@ -1,0 +1,29 @@
+# Xmake build output
+/build/
+/.xmake/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Haxe / Lime build output
+/bin/
+*.hxml.cache
+/runtime/haxe/export/
+/runtime/haxe/bin/
+/runtime/haxe/.haxelib/
+/runtime/haxe/haxe_libraries/
+
+/dist/
+
+# Local tooling
+/fbr_tools/
+/tools/
+*.log
+*.autosave.fbr
+*.fbr.bak
+*.tmp
+.DS_Store

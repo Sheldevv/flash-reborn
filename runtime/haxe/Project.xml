@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="Flash Reborn Player" package="com.flashreborn.player" version="0.1.0" company="Flash Reborn" />
+	<app title="Flash Reborn Player" file="FlashRebornPlayer" main="Main" version="0.1.0" company="Flash Reborn" />
+	<window width="550" height="400" fps="60" background="#1e1e1e" />
+	<source path="source" />
+	<haxelib name="flixel" />
+	<assets path="assets" rename="assets" include="*" />
+	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />
+</project>

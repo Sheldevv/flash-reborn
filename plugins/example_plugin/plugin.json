@@ -1,0 +1,11 @@
+{
+  "id": "com.flashreborn.example",
+  "name": "Example Plugin",
+  "version": "1.0.0",
+  "description": "Reference native plugin. Registers the 'hello' and 'ping' commands and writes to the Studio console.",
+  "author": "Flash: Reborn",
+  "apiVersion": 1,
+  "library": "fbr_example_plugin",
+  "permissions": ["commands", "log"],
+  "enabled": true
+}

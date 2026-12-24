@@ -1,0 +1,1128 @@
+{
+  "assets": [],
+  "export": {
+    "defaultTargetId": "linux-x86_64",
+    "targets": [
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "windows-x86_64",
+        "name": "Windows x86_64",
+        "platform": "windows",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "linux-x86_64",
+        "name": "Linux x86_64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "linux-aarch64",
+        "name": "Linux aarch64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "macos-x86_64",
+        "name": "macOS x86_64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "macos-arm64",
+        "name": "macOS arm64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "any",
+        "enabled": true,
+        "id": "web",
+        "name": "Web (HTML5)",
+        "platform": "web",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "android-arm64",
+        "name": "Android arm64",
+        "platform": "android",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "ios-arm64",
+        "name": "iOS arm64",
+        "platform": "ios",
+        "settings": {}
+      }
+    ]
+  },
+  "format": "flashreborn",
+  "frameRate": 24,
+  "meta": {
+    "author": "Flash: Reborn examples",
+    "createdAt": "2026-12-24T03:12:38Z",
+    "description": "Example project shipped with Flash: Reborn.",
+    "id": "proj_b885d3ed",
+    "modifiedAt": "2026-12-24T03:12:38Z",
+    "name": "Platformer Demo"
+  },
+  "runtime": {
+    "backend": "haxe-flixel",
+    "entrySceneId": "scene_708531a9",
+    "viewportHeight": 0,
+    "viewportWidth": 0,
+    "windowTitle": ""
+  },
+  "scenes": [
+    {
+      "background": "#0d1524",
+      "guides": [],
+      "height": 480,
+      "id": "scene_708531a9",
+      "layers": [
+        {
+          "id": "layer_564d22eb",
+          "locked": false,
+          "name": "HUD",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "id": "obj_d96d2117",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 36,
+                    "boxWidth": 280,
+                    "color": "#eef4ff",
+                    "content": "Platformer Demo",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 20,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 150,
+                    "y": 30
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_d8d601d7",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 23.400000000000002,
+                    "boxWidth": 620,
+                    "color": "#9fc4ff",
+                    "content": "Arrow keys move the player. Touch the coin, then reach the exit.",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 13,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 56
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_ce5940f5",
+          "locked": false,
+          "name": "Actors",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#ffd166",
+                    "color2": "#f59f00",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_29b0878d",
+                  "name": "Player",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -18.418277998646346,
+                              "inY": -28,
+                              "x": -14,
+                              "y": -28
+                            },
+                            {
+                              "outX": 18.418277998646346,
+                              "outY": -28,
+                              "x": 14,
+                              "y": -28
+                            },
+                            {
+                              "inX": 22,
+                              "inY": -24.418277998646374,
+                              "x": 22,
+                              "y": -20
+                            },
+                            {
+                              "outX": 22,
+                              "outY": 24.418277998646374,
+                              "x": 22,
+                              "y": 20
+                            },
+                            {
+                              "inX": 18.418277998646346,
+                              "inY": 28,
+                              "x": 14,
+                              "y": 28
+                            },
+                            {
+                              "outX": -18.418277998646346,
+                              "outY": 28,
+                              "x": -14,
+                              "y": 28
+                            },
+                            {
+                              "inX": -22,
+                              "inY": 24.418277998646374,
+                              "x": -22,
+                              "y": 20
+                            },
+                            {
+                              "outX": -22,
+                              "outY": -24.418277998646374,
+                              "x": -22,
+                              "y": -20
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#7a4f00",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 100,
+                    "y": 380
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#fff3a0",
+                    "color2": "#ffd43b",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_7f682055",
+                  "name": "Coin",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 14,
+                              "inY": -7.731986497631112,
+                              "outX": 14,
+                              "outY": 7.731986497631112,
+                              "x": 14,
+                              "y": 0
+                            },
+                            {
+                              "inX": 7.731986497631112,
+                              "inY": 14,
+                              "outX": -7.731986497631112,
+                              "outY": 14,
+                              "x": 0,
+                              "y": 14
+                            },
+                            {
+                              "inX": -14,
+                              "inY": 7.731986497631112,
+                              "outX": -14,
+                              "outY": -7.731986497631112,
+                              "x": -14,
+                              "y": 0
+                            },
+                            {
+                              "inX": -7.731986497631112,
+                              "inY": -14,
+                              "outX": 7.731986497631112,
+                              "outY": -14,
+                              "x": 0,
+                              "y": -14
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#b58900",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 420,
+                    "y": 280
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4ad9a4",
+                    "color2": "#1f8f66",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_4bcfcad1",
+                  "name": "Exit",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -26.418277998646317,
+                              "inY": -45,
+                              "x": -22,
+                              "y": -45
+                            },
+                            {
+                              "outX": 26.418277998646317,
+                              "outY": -45,
+                              "x": 22,
+                              "y": -45
+                            },
+                            {
+                              "inX": 30,
+                              "inY": -41.418277998646374,
+                              "x": 30,
+                              "y": -37
+                            },
+                            {
+                              "outX": 30,
+                              "outY": 41.418277998646374,
+                              "x": 30,
+                              "y": 37
+                            },
+                            {
+                              "inX": 26.418277998646317,
+                              "inY": 45,
+                              "x": 22,
+                              "y": 45
+                            },
+                            {
+                              "outX": -26.418277998646317,
+                              "outY": 45,
+                              "x": -22,
+                              "y": 45
+                            },
+                            {
+                              "inX": -30,
+                              "inY": 41.418277998646374,
+                              "x": -30,
+                              "y": 37
+                            },
+                            {
+                              "outX": -30,
+                              "outY": -41.418277998646374,
+                              "x": -30,
+                              "y": -37
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#d7fff0",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 700,
+                    "y": 367
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_b35acbfa",
+          "locked": false,
+          "name": "World",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#ffe08a",
+                    "color2": "#ffb347",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_a89b453e",
+                  "name": "Sun",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 38,
+                              "inY": -20.98682049357015,
+                              "outX": 38,
+                              "outY": 20.98682049357015,
+                              "x": 38,
+                              "y": 0
+                            },
+                            {
+                              "inX": 20.98682049357015,
+                              "inY": 38,
+                              "outX": -20.98682049357015,
+                              "outY": 38,
+                              "x": 0,
+                              "y": 38
+                            },
+                            {
+                              "inX": -38,
+                              "inY": 20.98682049357015,
+                              "outX": -38,
+                              "outY": -20.98682049357015,
+                              "x": -38,
+                              "y": 0
+                            },
+                            {
+                              "inX": -20.98682049357015,
+                              "inY": -38,
+                              "outX": 20.98682049357015,
+                              "outY": -38,
+                              "x": 0,
+                              "y": -38
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#1c1c1c",
+                    "enabled": false,
+                    "join": "round",
+                    "width": 1
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 90,
+                    "y": 90
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#233a56",
+                    "color2": "#1f4e79",
+                    "type": "solid"
+                  },
+                  "id": "obj_972120ad",
+                  "name": "Ground",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "x": -400,
+                              "y": -30
+                            },
+                            {
+                              "x": 400,
+                              "y": -30
+                            },
+                            {
+                              "x": 400,
+                              "y": 30
+                            },
+                            {
+                              "x": -400,
+                              "y": 30
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#34567d",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 450
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#2e4a6a",
+                    "color2": "#1f4e79",
+                    "type": "solid"
+                  },
+                  "id": "obj_e60aea35",
+                  "name": "Platform 1",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -82.31370849898474,
+                              "inY": -10,
+                              "x": -79,
+                              "y": -10
+                            },
+                            {
+                              "outX": 82.31370849898474,
+                              "outY": -10,
+                              "x": 79,
+                              "y": -10
+                            },
+                            {
+                              "inX": 85,
+                              "inY": -7.313708498984738,
+                              "x": 85,
+                              "y": -4
+                            },
+                            {
+                              "outX": 85,
+                              "outY": 7.313708498984738,
+                              "x": 85,
+                              "y": 4
+                            },
+                            {
+                              "inX": 82.31370849898474,
+                              "inY": 10,
+                              "x": 79,
+                              "y": 10
+                            },
+                            {
+                              "outX": -82.31370849898474,
+                              "outY": 10,
+                              "x": -79,
+                              "y": 10
+                            },
+                            {
+                              "inX": -85,
+                              "inY": 7.313708498984738,
+                              "x": -85,
+                              "y": 4
+                            },
+                            {
+                              "outX": -85,
+                              "outY": -7.313708498984738,
+                              "x": -85,
+                              "y": -4
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#43678f",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 365,
+                    "y": 346
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 45,
+                    "color": "#2e4a6a",
+                    "color2": "#1f4e79",
+                    "type": "solid"
+                  },
+                  "id": "obj_a2e97ece",
+                  "name": "Platform 2",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -77.31370849898474,
+                              "inY": -10,
+                              "x": -74,
+                              "y": -10
+                            },
+                            {
+                              "outX": 77.31370849898474,
+                              "outY": -10,
+                              "x": 74,
+                              "y": -10
+                            },
+                            {
+                              "inX": 80,
+                              "inY": -7.313708498984738,
+                              "x": 80,
+                              "y": -4
+                            },
+                            {
+                              "outX": 80,
+                              "outY": 7.313708498984738,
+                              "x": 80,
+                              "y": 4
+                            },
+                            {
+                              "inX": 77.31370849898474,
+                              "inY": 10,
+                              "x": 74,
+                              "y": 10
+                            },
+                            {
+                              "outX": -77.31370849898474,
+                              "outY": 10,
+                              "x": -74,
+                              "y": 10
+                            },
+                            {
+                              "inX": -80,
+                              "inY": 7.313708498984738,
+                              "x": -80,
+                              "y": 4
+                            },
+                            {
+                              "outX": -80,
+                              "outY": -7.313708498984738,
+                              "x": -80,
+                              "y": -4
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#43678f",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 640,
+                    "y": 266
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Level 1",
+      "scriptId": "",
+      "width": 800
+    },
+    {
+      "background": "#101c2f",
+      "guides": [],
+      "height": 480,
+      "id": "scene_31f18cee",
+      "layers": [
+        {
+          "id": "layer_c5e3741c",
+          "locked": false,
+          "name": "Goal",
+          "spans": [
+            {
+              "length": 12,
+              "objects": [
+                {
+                  "id": "obj_ba907607",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 68.4,
+                    "boxWidth": 520,
+                    "color": "#ffe066",
+                    "content": "Level 2",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 38,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 100
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_9f803bf3",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 27,
+                    "boxWidth": 620,
+                    "color": "#a8c6f5",
+                    "content": "You reached the exit. nextScene() wraps back to Level 1.",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 15,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 146
+                  },
+                  "type": "text"
+                },
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4ad9a4",
+                    "color2": "#1f8f66",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_58923c24",
+                  "name": "Goal Orb",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 70,
+                              "inY": -38.65993248815556,
+                              "outX": 70,
+                              "outY": 38.65993248815556,
+                              "x": 70,
+                              "y": 0
+                            },
+                            {
+                              "inX": 38.65993248815556,
+                              "inY": 70,
+                              "outX": -38.65993248815556,
+                              "outY": 70,
+                              "x": 0,
+                              "y": 70
+                            },
+                            {
+                              "inX": -70,
+                              "inY": 38.65993248815556,
+                              "outX": -70,
+                              "outY": -38.65993248815556,
+                              "x": -70,
+                              "y": 0
+                            },
+                            {
+                              "inX": -38.65993248815556,
+                              "inY": -70,
+                              "outX": 38.65993248815556,
+                              "outY": -70,
+                              "x": 0,
+                              "y": -70
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#d7fff0",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 300
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Level 2",
+      "scriptId": "",
+      "width": 800
+    }
+  ],
+  "schemaVersion": 1,
+  "scripts": [],
+  "symbols": [],
+  "visualScripts": [
+    {
+      "blocks": [],
+      "eventSheet": {
+        "groups": [
+          {
+            "enabled": true,
+            "name": "Movement",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "x",
+                    "target": "Player",
+                    "type": "setProperty",
+                    "value": "Player.x - speed"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Left",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "x",
+                    "target": "Player",
+                    "type": "setProperty",
+                    "value": "Player.x + speed"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Right",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "y",
+                    "target": "Player",
+                    "type": "setProperty",
+                    "value": "Player.y - speed"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Up",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "y",
+                    "target": "Player",
+                    "type": "setProperty",
+                    "value": "Player.y + speed"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Down",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          },
+          {
+            "enabled": true,
+            "name": "Pickups",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "Coin",
+                    "type": "destroy",
+                    "value": ""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "coins",
+                    "type": "add",
+                    "value": "1"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Coin collected!\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "coin",
+                    "type": "emit",
+                    "value": "coins"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Player",
+                    "type": "collision",
+                    "value": "Coin"
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Exit reached!\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "nextScene",
+                    "value": ""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Player",
+                    "type": "collision",
+                    "value": "Exit"
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          },
+          {
+            "enabled": true,
+            "name": "Jumping",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "jump",
+                    "type": "emit",
+                    "value": "\"Player\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Space",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Jump!\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "jump",
+                    "type": "message",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": "vs_f9309bc5",
+      "kind": "eventSheet",
+      "links": [],
+      "name": "PlatformerControls",
+      "nodes": [],
+      "sceneId": "",
+      "targetObjectId": "",
+      "variables": [
+        {
+          "initial": "6",
+          "name": "speed"
+        },
+        {
+          "initial": "0",
+          "name": "coins"
+        }
+      ]
+    }
+  ]
+}

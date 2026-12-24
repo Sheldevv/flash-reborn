@@ -1,0 +1,830 @@
+{
+  "assets": [],
+  "export": {
+    "defaultTargetId": "linux-x86_64",
+    "targets": [
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "windows-x86_64",
+        "name": "Windows x86_64",
+        "platform": "windows",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "linux-x86_64",
+        "name": "Linux x86_64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "linux-aarch64",
+        "name": "Linux aarch64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "macos-x86_64",
+        "name": "macOS x86_64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "macos-arm64",
+        "name": "macOS arm64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "any",
+        "enabled": true,
+        "id": "web",
+        "name": "Web (HTML5)",
+        "platform": "web",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "android-arm64",
+        "name": "Android arm64",
+        "platform": "android",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "ios-arm64",
+        "name": "iOS arm64",
+        "platform": "ios",
+        "settings": {}
+      }
+    ]
+  },
+  "format": "flashreborn",
+  "frameRate": 24,
+  "meta": {
+    "author": "Flash: Reborn examples",
+    "createdAt": "2026-12-24T03:12:38Z",
+    "description": "Example project shipped with Flash: Reborn.",
+    "id": "proj_185f0925",
+    "modifiedAt": "2026-12-24T03:12:38Z",
+    "name": "Event Scripting"
+  },
+  "runtime": {
+    "backend": "haxe-flixel",
+    "entrySceneId": "scene_04a1030a",
+    "viewportHeight": 0,
+    "viewportWidth": 0,
+    "windowTitle": ""
+  },
+  "scenes": [
+    {
+      "background": "#0f1722",
+      "guides": [],
+      "height": 520,
+      "id": "scene_04a1030a",
+      "layers": [
+        {
+          "id": "layer_0edd39f9",
+          "locked": false,
+          "name": "UI",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "id": "obj_b0223736",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 54,
+                    "boxWidth": 600,
+                    "color": "#eef4ff",
+                    "content": "Event Scripting",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 30,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 46
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_c4a9b71b",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 23.400000000000002,
+                    "boxWidth": 640,
+                    "color": "#8fb7ff",
+                    "content": "An event sheet and a block script compile to the same Script IR",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 13,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 82
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_158c4e54",
+                  "name": "Hint",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 25.2,
+                    "boxWidth": 480,
+                    "color": "#a8c6f5",
+                    "content": "Press Enter, click START, or click RESET",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 14,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 350
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_e6b0592d",
+          "locked": false,
+          "name": "Widgets",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4ad9a4",
+                    "color2": "#1f8f66",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_2e888c0d",
+                  "name": "StartButton",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -84.62741699796953,
+                              "inY": -30,
+                              "x": -78,
+                              "y": -30
+                            },
+                            {
+                              "outX": 84.62741699796953,
+                              "outY": -30,
+                              "x": 78,
+                              "y": -30
+                            },
+                            {
+                              "inX": 90,
+                              "inY": -24.627416997969533,
+                              "x": 90,
+                              "y": -18
+                            },
+                            {
+                              "outX": 90,
+                              "outY": 24.627416997969533,
+                              "x": 90,
+                              "y": 18
+                            },
+                            {
+                              "inX": 84.62741699796953,
+                              "inY": 30,
+                              "x": 78,
+                              "y": 30
+                            },
+                            {
+                              "outX": -84.62741699796953,
+                              "outY": 30,
+                              "x": -78,
+                              "y": 30
+                            },
+                            {
+                              "inX": -90,
+                              "inY": 24.627416997969533,
+                              "x": -90,
+                              "y": 18
+                            },
+                            {
+                              "outX": -90,
+                              "outY": -24.627416997969533,
+                              "x": -90,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#b8ffe6",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 270,
+                    "y": 230
+                  },
+                  "type": "shape"
+                },
+                {
+                  "id": "obj_5ef31544",
+                  "name": "StartLabel",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 39.6,
+                    "boxWidth": 160,
+                    "color": "#ffffff",
+                    "content": "START",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 22,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 270,
+                    "y": 230
+                  },
+                  "type": "text"
+                },
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4a6b9c",
+                    "color2": "#2e4a70",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_498af68c",
+                  "name": "ResetButton",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -84.62741699796953,
+                              "inY": -30,
+                              "x": -78,
+                              "y": -30
+                            },
+                            {
+                              "outX": 84.62741699796948,
+                              "outY": -30,
+                              "x": 78,
+                              "y": -30
+                            },
+                            {
+                              "inX": 90,
+                              "inY": -24.627416997969533,
+                              "x": 90,
+                              "y": -18
+                            },
+                            {
+                              "outX": 90,
+                              "outY": 24.627416997969533,
+                              "x": 90,
+                              "y": 18
+                            },
+                            {
+                              "inX": 84.62741699796948,
+                              "inY": 30,
+                              "x": 78,
+                              "y": 30
+                            },
+                            {
+                              "outX": -84.62741699796953,
+                              "outY": 30,
+                              "x": -78,
+                              "y": 30
+                            },
+                            {
+                              "inX": -90,
+                              "inY": 24.627416997969533,
+                              "x": -90,
+                              "y": 18
+                            },
+                            {
+                              "outX": -90,
+                              "outY": -24.627416997969533,
+                              "x": -90,
+                              "y": -18
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#9fc4ff",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 530,
+                    "y": 230
+                  },
+                  "type": "shape"
+                },
+                {
+                  "id": "obj_b47db87a",
+                  "name": "ResetLabel",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 39.6,
+                    "boxWidth": 160,
+                    "color": "#ffffff",
+                    "content": "RESET",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 22,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 530,
+                    "y": 230
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_19f36f8a",
+          "locked": false,
+          "name": "Backdrop",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#1b2b47",
+                    "color2": "#101a2e",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_e4efd657",
+                  "name": "Card",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -359.04569499661585,
+                              "inY": -240,
+                              "x": -348,
+                              "y": -240
+                            },
+                            {
+                              "outX": 359.0456949966159,
+                              "outY": -240,
+                              "x": 348,
+                              "y": -240
+                            },
+                            {
+                              "inX": 368,
+                              "inY": -231.04569499661588,
+                              "x": 368,
+                              "y": -220
+                            },
+                            {
+                              "outX": 368,
+                              "outY": 231.04569499661585,
+                              "x": 368,
+                              "y": 220
+                            },
+                            {
+                              "inX": 359.0456949966159,
+                              "inY": 240,
+                              "x": 348,
+                              "y": 240
+                            },
+                            {
+                              "outX": -359.04569499661585,
+                              "outY": 240,
+                              "x": -348,
+                              "y": 240
+                            },
+                            {
+                              "inX": -368,
+                              "inY": 231.04569499661585,
+                              "x": -368,
+                              "y": 220
+                            },
+                            {
+                              "outX": -368,
+                              "outY": -231.04569499661588,
+                              "x": -368,
+                              "y": -220
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#2c4264",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 400,
+                    "y": 260
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Main",
+      "scriptId": "",
+      "width": 800
+    }
+  ],
+  "schemaVersion": 1,
+  "scripts": [],
+  "symbols": [],
+  "visualScripts": [
+    {
+      "blocks": [],
+      "eventSheet": {
+        "groups": [
+          {
+            "enabled": true,
+            "name": "Input",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "set",
+                    "value": "1"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Event sheet: Enter pressed\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "emit",
+                    "value": "\"keyboard\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "Enter",
+                    "type": "keyPressed",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "clicks",
+                    "type": "add",
+                    "value": "1"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "set",
+                    "value": "1"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Event sheet: Start clicked\""
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "emit",
+                    "value": "\"click\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "StartButton",
+                    "type": "objectClicked",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              },
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "started",
+                    "type": "set",
+                    "value": "0"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "clicks",
+                    "type": "set",
+                    "value": "0"
+                  },
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Event sheet: Reset\""
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "ResetButton",
+                    "type": "objectClicked",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          },
+          {
+            "enabled": true,
+            "name": "Messages",
+            "rows": [
+              {
+                "actions": [
+                  {
+                    "op": "=",
+                    "property": "",
+                    "target": "",
+                    "type": "log",
+                    "value": "\"Event sheet: message started, clicks =\"",
+                    "value2": "clicks"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "op": "==",
+                    "subject": "started",
+                    "type": "message",
+                    "value": ""
+                  }
+                ],
+                "enabled": true,
+                "subEvents": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": "vs_420cead3",
+      "kind": "eventSheet",
+      "links": [],
+      "name": "EventSheetDemo",
+      "nodes": [],
+      "sceneId": "",
+      "targetObjectId": "",
+      "variables": [
+        {
+          "initial": "0",
+          "name": "started"
+        },
+        {
+          "initial": "0",
+          "name": "clicks"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "body": [
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b2",
+              "inputs": {
+                "value": "0",
+                "variable": "counter"
+              },
+              "type": "variables_set"
+            },
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b3",
+              "inputs": {
+                "value": "\"Blocks: ready\""
+              },
+              "type": "debug_log"
+            }
+          ],
+          "elseBody": [],
+          "id": "b1",
+          "inputs": {},
+          "type": "event_when_started"
+        },
+        {
+          "body": [
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b5",
+              "inputs": {
+                "value": "1",
+                "variable": "counter"
+              },
+              "type": "variables_change"
+            },
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b6",
+              "inputs": {
+                "value": "counter"
+              },
+              "type": "debug_log"
+            }
+          ],
+          "elseBody": [],
+          "id": "b4",
+          "inputs": {
+            "message": "started"
+          },
+          "type": "event_when_message"
+        },
+        {
+          "body": [
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b8",
+              "inputs": {
+                "value": "\"Blocks: Space pressed\""
+              },
+              "type": "debug_log"
+            }
+          ],
+          "elseBody": [],
+          "id": "b7",
+          "inputs": {
+            "key": "Space"
+          },
+          "type": "event_when_key"
+        },
+        {
+          "body": [
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b10",
+              "inputs": {
+                "value": "0",
+                "variable": "counter"
+              },
+              "type": "variables_set"
+            },
+            {
+              "body": [],
+              "elseBody": [],
+              "id": "b11",
+              "inputs": {
+                "value": "\"Blocks: counter reset\""
+              },
+              "type": "debug_log"
+            }
+          ],
+          "elseBody": [],
+          "id": "b9",
+          "inputs": {
+            "object": "ResetButton"
+          },
+          "type": "event_when_clicked"
+        }
+      ],
+      "eventSheet": {
+        "groups": []
+      },
+      "id": "vs_a47bce60",
+      "kind": "blocks",
+      "links": [],
+      "name": "BlockCounter",
+      "nodes": [],
+      "sceneId": "",
+      "targetObjectId": "",
+      "variables": []
+    }
+  ]
+}

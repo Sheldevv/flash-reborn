@@ -1,0 +1,450 @@
+{
+  "assets": [],
+  "export": {
+    "defaultTargetId": "linux-x86_64",
+    "targets": [
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "windows-x86_64",
+        "name": "Windows x86_64",
+        "platform": "windows",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "linux-x86_64",
+        "name": "Linux x86_64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "linux-aarch64",
+        "name": "Linux aarch64",
+        "platform": "linux",
+        "settings": {}
+      },
+      {
+        "architecture": "x86_64",
+        "enabled": true,
+        "id": "macos-x86_64",
+        "name": "macOS x86_64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": true,
+        "id": "macos-arm64",
+        "name": "macOS arm64",
+        "platform": "macos",
+        "settings": {}
+      },
+      {
+        "architecture": "any",
+        "enabled": true,
+        "id": "web",
+        "name": "Web (HTML5)",
+        "platform": "web",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "android-arm64",
+        "name": "Android arm64",
+        "platform": "android",
+        "settings": {}
+      },
+      {
+        "architecture": "arm64",
+        "enabled": false,
+        "id": "ios-arm64",
+        "name": "iOS arm64",
+        "platform": "ios",
+        "settings": {}
+      }
+    ]
+  },
+  "format": "flashreborn",
+  "frameRate": 24,
+  "meta": {
+    "author": "Flash: Reborn examples",
+    "createdAt": "2026-12-24T03:12:38Z",
+    "description": "Example project shipped with Flash: Reborn.",
+    "id": "proj_0a2ba8a9",
+    "modifiedAt": "2026-12-24T03:12:38Z",
+    "name": "Haxe Script"
+  },
+  "runtime": {
+    "backend": "haxe-flixel",
+    "entrySceneId": "scene_fdaf3e77",
+    "viewportHeight": 0,
+    "viewportWidth": 0,
+    "windowTitle": ""
+  },
+  "scenes": [
+    {
+      "background": "#101826",
+      "guides": [],
+      "height": 400,
+      "id": "scene_fdaf3e77",
+      "layers": [
+        {
+          "id": "layer_1fefdf6c",
+          "locked": false,
+          "name": "Titles",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "id": "obj_47cc51d3",
+                  "name": "Title",
+                  "text": {
+                    "align": "center",
+                    "bold": true,
+                    "boxHeight": 50.4,
+                    "boxWidth": 540,
+                    "color": "#eef4ff",
+                    "content": "Haxe Script",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 28,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 42
+                  },
+                  "type": "text"
+                },
+                {
+                  "id": "obj_794401f2",
+                  "name": "Subtitle",
+                  "text": {
+                    "align": "center",
+                    "bold": false,
+                    "boxHeight": 23.400000000000002,
+                    "boxWidth": 580,
+                    "color": "#8fb7ff",
+                    "content": "Spin.hx rotates the star and bobs the orb with the shared runtime API",
+                    "fontFamily": "DejaVu Sans",
+                    "fontSize": 13,
+                    "italic": false,
+                    "letterSpacing": 0
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 74
+                  },
+                  "type": "text"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_33eb2c15",
+          "locked": false,
+          "name": "Hero",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 60,
+                    "color": "#ffd166",
+                    "color2": "#ff8a3d",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_703f6572",
+                  "name": "Star",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "x": 0,
+                              "y": -70.55166278062296
+                            },
+                            {
+                              "x": 19.984698577944073,
+                              "y": -20.058240589371167
+                            },
+                            {
+                              "x": 74.18240827102198,
+                              "y": -16.654988341868858
+                            },
+                            {
+                              "x": 32.335921554035224,
+                              "y": 17.954915028125242
+                            },
+                            {
+                              "x": 45.84724967881289,
+                              "y": 70.55166278062296
+                            },
+                            {
+                              "x": 0,
+                              "y": 41.44833721937704
+                            },
+                            {
+                              "x": -45.84724967881289,
+                              "y": 70.55166278062296
+                            },
+                            {
+                              "x": -32.335921554035224,
+                              "y": 17.954915028125242
+                            },
+                            {
+                              "x": -74.18240827102198,
+                              "y": -16.654988341868858
+                            },
+                            {
+                              "x": -19.9846985779441,
+                              "y": -20.058240589371167
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#7a4a00",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 220,
+                    "y": 212.55166278062296
+                  },
+                  "type": "shape"
+                },
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#4a90d9",
+                    "color2": "#2a5c9e",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_3d3d8d2c",
+                  "name": "Orb",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": 22,
+                              "inY": -12.150264496277487,
+                              "outX": 22,
+                              "outY": 12.150264496277487,
+                              "x": 22,
+                              "y": 0
+                            },
+                            {
+                              "inX": 12.150264496277487,
+                              "inY": 22,
+                              "outX": -12.150264496277487,
+                              "outY": 22,
+                              "x": 0,
+                              "y": 22
+                            },
+                            {
+                              "inX": -22,
+                              "inY": 12.150264496277487,
+                              "outX": -22,
+                              "outY": -12.150264496277487,
+                              "x": -22,
+                              "y": 0
+                            },
+                            {
+                              "inX": -12.150264496277487,
+                              "inY": -22,
+                              "outX": 12.150264496277487,
+                              "outY": -22,
+                              "x": 0,
+                              "y": -22
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#9fc4ff",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 2
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 500,
+                    "y": 290
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "id": "layer_a9667345",
+          "locked": false,
+          "name": "Backdrop",
+          "spans": [
+            {
+              "length": 24,
+              "objects": [
+                {
+                  "fill": {
+                    "angle": 90,
+                    "color": "#1b2b47",
+                    "color2": "#101a2e",
+                    "type": "linearGradient"
+                  },
+                  "id": "obj_b83b0b8e",
+                  "name": "Card",
+                  "paths": [
+                    {
+                      "subpaths": [
+                        {
+                          "closed": true,
+                          "nodes": [
+                            {
+                              "inX": -283.94112549695427,
+                              "inY": -182,
+                              "x": -274,
+                              "y": -182
+                            },
+                            {
+                              "outX": 283.9411254969543,
+                              "outY": -182,
+                              "x": 274,
+                              "y": -182
+                            },
+                            {
+                              "inX": 292,
+                              "inY": -173.94112549695427,
+                              "x": 292,
+                              "y": -164
+                            },
+                            {
+                              "outX": 292,
+                              "outY": 173.94112549695427,
+                              "x": 292,
+                              "y": 164
+                            },
+                            {
+                              "inX": 283.9411254969543,
+                              "inY": 182,
+                              "x": 274,
+                              "y": 182
+                            },
+                            {
+                              "outX": -283.94112549695427,
+                              "outY": 182,
+                              "x": -274,
+                              "y": 182
+                            },
+                            {
+                              "inX": -292,
+                              "inY": 173.94112549695427,
+                              "x": -292,
+                              "y": 164
+                            },
+                            {
+                              "outX": -292,
+                              "outY": -173.94112549695427,
+                              "x": -292,
+                              "y": -164
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "stroke": {
+                    "cap": "round",
+                    "color": "#2c4264",
+                    "enabled": true,
+                    "join": "round",
+                    "width": 1.5
+                  },
+                  "transform": {
+                    "alpha": 1,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "x": 320,
+                    "y": 200
+                  },
+                  "type": "shape"
+                }
+              ],
+              "start": 0,
+              "tween": {
+                "easing": "easeInOut",
+                "type": "none"
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "name": "Main",
+      "scriptId": "",
+      "width": 640
+    }
+  ],
+  "schemaVersion": 1,
+  "scripts": [
+    {
+      "id": "spin01",
+      "language": "haxe",
+      "name": "Spin.hx",
+      "sceneId": "",
+      "source": "package project.scripts;\n\nimport flashreborn.Script;\n\n// The exporter writes this file as Script_<id>.hx and registers it in\n// flashreborn.generated.ScriptRegistry. Keep the class name unchanged.\nclass Script_spin01 extends Script\n{\n\tvar time:Float = 0;\n\n\toverride public function onStart():Void\n\t{\n\t\tlog(\"Spin.hx started\");\n\t}\n\n\toverride public function onUpdate(dt:Float):Void\n\t{\n\t\ttime += dt;\n\t\tif (exists(\"Star\")) setProp(\"Star\", \"rotation\", time * 60);\n\t\tif (exists(\"Orb\")) setProp(\"Orb\", \"y\", 290 + Math.sin(time * 3) * 24);\n\t}\n}\n",
+      "targetObjectId": "obj_703f6572"
+    }
+  ],
+  "symbols": [],
+  "visualScripts": []
+}
