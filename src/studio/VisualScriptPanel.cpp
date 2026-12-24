@@ -33,6 +33,8 @@
 #include <cmath>
 #include <map>
 #include <set>
+#include <cctype>
+#include <functional>
 
 namespace fbr::studio {
 

@@ -115,13 +115,13 @@ int main(int argc, char** argv) {
     request.assetSourceDir = loaded.assetRoot;
     if (command == "package") {
         request.targetId = "fbrpkg";
-        request.outputDir = outDir.empty() ? fbrPath.parent_path() : fs::path(outDir);
+        request.outputDir = outDir.empty() ? fbrPath.parent_path() : fs::absolute(fs::path(outDir), ec);
     } else {
         request.targetId = target.empty() ? project.exportConfig.defaultTargetId : target;
         if (request.targetId.empty()) request.targetId = "linux-x86_64";
-        request.outputDir = outDir.empty() ? (fbrPath.parent_path() / "dist") : fs::path(outDir);
+        request.outputDir = outDir.empty() ? (fbrPath.parent_path() / "dist") : fs::absolute(fs::path(outDir), ec);
         request.runBuild = runBuild;
-        if (!runtimeDir.empty()) request.runtimeDir = runtimeDir;
+        if (!runtimeDir.empty()) request.runtimeDir = fs::absolute(fs::path(runtimeDir), ec);
     }
 
     const fbr::exporting::ExportResult result = fbr::exporting::exportProject(project, request);

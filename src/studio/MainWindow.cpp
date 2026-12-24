@@ -49,6 +49,7 @@
 #include <cmath>
 #include <fstream>
 #include <sstream>
+#include <functional>
 
 namespace fbr::studio {
 

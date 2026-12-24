@@ -3,6 +3,7 @@
 #include "flashreborn/core/FileUtil.h"
 
 #include <cstring>
+#include <cstdint>
 
 namespace fbr {
 

@@ -13,6 +13,8 @@
 #include <QTemporaryDir>
 
 #include <algorithm>
+#include <cctype>
+#include <memory>
 
 namespace fbr::studio {
 

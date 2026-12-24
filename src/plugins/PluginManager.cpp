@@ -11,6 +11,8 @@
 #include <windows.h>
 #else
 #include <dlfcn.h>
+#include <functional>
+#include <memory>
 #endif
 
 namespace fbr::plugins {

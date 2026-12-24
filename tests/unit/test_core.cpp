@@ -18,6 +18,8 @@
 #include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <cstdint>
+#include <sstream>
 
 using namespace fbr;
 namespace fs = std::filesystem;

@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <random>
+#include <cstdint>
 
 namespace fbr::ids {
 

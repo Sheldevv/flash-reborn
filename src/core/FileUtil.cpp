@@ -5,6 +5,7 @@
 #include <ctime>
 #include <fstream>
 #include <system_error>
+#include <cstdint>
 
 namespace fbr::fileutil {
 

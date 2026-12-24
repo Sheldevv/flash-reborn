@@ -56,21 +56,27 @@ jobs:
 
       - name: Configure and build (release)
         run: |
-          xmake f -y -m release --qt="$QT_ROOT_DIR"
-          xmake -j"$(nproc)"
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          xmake f -y -m release --qt="$QT_ROOT_DIR" 2>&1 | tee "$LOG"
+          xmake -j"$(nproc)" 2>&1 | tee -a "$LOG"
 
       - name: Build test binaries
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
           for target in test_core test_scripting test_plugins test_export; do
-            xmake -j"$(nproc)" "$target"
+            xmake -j"$(nproc)" "$target" 2>&1 | tee -a "$LOG"
           done
 
       - name: Run tests (includes a real HTML5 export build)
         run: |
-          ./build/linux/x86_64/release/test_core
-          ./build/linux/x86_64/release/test_scripting
-          ./build/linux/x86_64/release/test_plugins
-          FBR_REAL_BUILD=1 ./build/linux/x86_64/release/test_export
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          ./build/linux/x86_64/release/test_core 2>&1 | tee -a "$LOG"
+          ./build/linux/x86_64/release/test_scripting 2>&1 | tee -a "$LOG"
+          ./build/linux/x86_64/release/test_plugins 2>&1 | tee -a "$LOG"
+          FBR_REAL_BUILD=1 ./build/linux/x86_64/release/test_export 2>&1 | tee -a "$LOG"
 
       - name: Headless Studio smoke test
         run: |
@@ -105,6 +111,17 @@ jobs:
           test -n "$WEB_DIR"
           test -f "$WEB_DIR/index.html"
           (cd "$WEB_DIR" && zip -r "$GITHUB_WORKSPACE/dist/flashreborn-web-html5.zip" .)
+
+      - name: Report errors (annotations)
+        if: failure()
+        run: |
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          if [ -f "$LOG" ]; then
+            grep -inE "error|fatal|failed|undefined reference|not found|cannot" "$LOG" | tail -n 12 | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            tail -n 10 "$LOG" | while IFS= read -r line; do echo "::error::tail: ${line:0:500}"; done
+          else
+            echo "::error::No build log captured"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -154,23 +171,29 @@ jobs:
 
       - name: Configure and build (release)
         run: |
-          xmake f -y -m release --qt="$QT_ROOT_DIR"
-          xmake -j"$(nproc)"
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          xmake f -y -m release --qt="$QT_ROOT_DIR" 2>&1 | tee "$LOG"
+          xmake -j"$(nproc)" 2>&1 | tee -a "$LOG"
 
       - name: Build test binaries
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
           for target in test_core test_scripting test_plugins test_export; do
-            xmake -j"$(nproc)" "$target"
+            xmake -j"$(nproc)" "$target" 2>&1 | tee -a "$LOG"
           done
 
       - name: Run tests
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
           BIN_DIR=$(dirname "$(find build/linux -type f -name fbr_studio | head -n 1)")
           test -n "$BIN_DIR"
-          "$BIN_DIR/test_core"
-          "$BIN_DIR/test_scripting"
-          "$BIN_DIR/test_plugins"
-          "$BIN_DIR/test_export"
+          "$BIN_DIR/test_core" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_scripting" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_plugins" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_export" 2>&1 | tee -a "$LOG"
 
       - name: Package Studio (Linux arm64)
         run: |
@@ -187,6 +210,17 @@ jobs:
           Requires a Qt 6 runtime (Qt 6.8 or compatible) for arm64 with the xcb platform plugin.
           EOF
           tar -C dist/package -czf dist/flashreborn-studio-linux-arm64.tar.gz flashreborn-studio-linux-arm64
+
+      - name: Report errors (annotations)
+        if: failure()
+        run: |
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          if [ -f "$LOG" ]; then
+            grep -inE "error|fatal|failed|undefined reference|not found|cannot" "$LOG" | tail -n 12 | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            tail -n 10 "$LOG" | while IFS= read -r line; do echo "::error::tail: ${line:0:500}"; done
+          else
+            echo "::error::No build log captured"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -218,29 +252,45 @@ jobs:
 
       - name: Configure and build (release)
         run: |
+          $log = Join-Path $env:RUNNER_TEMP "fbr-ci.log"
           $qt = $env:QT_ROOT_DIR
-          xmake f -y -m release --toolchain=msvc "--qt=$qt"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          xmake -j2
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "QT_ROOT_DIR=$qt" | Out-File -FilePath $log -Encoding utf8
+          $out = & xmake f -y -m release --toolchain=msvc "--qt=$qt" 2>&1
+          $code = $LASTEXITCODE
+          $out | Add-Content -Path $log
+          $out | ForEach-Object { Write-Output $_ }
+          if ($code -ne 0) { exit $code }
+          $out = & xmake -j2 2>&1
+          $code = $LASTEXITCODE
+          $out | Add-Content -Path $log
+          $out | ForEach-Object { Write-Output $_ }
+          if ($code -ne 0) { exit $code }
 
       - name: Build test binaries
         run: |
+          $log = Join-Path $env:RUNNER_TEMP "fbr-ci.log"
           foreach ($target in @("test_core", "test_scripting", "test_plugins", "test_export")) {
-            xmake -j2 $target
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $out = & xmake -j2 $target 2>&1
+            $code = $LASTEXITCODE
+            $out | Add-Content -Path $log
+            $out | ForEach-Object { Write-Output $_ }
+            if ($code -ne 0) { exit $code }
           }
 
       - name: Run tests
         run: |
+          $log = Join-Path $env:RUNNER_TEMP "fbr-ci.log"
           foreach ($target in @("test_core", "test_scripting", "test_plugins", "test_export")) {
             $exe = "build/windows/x64/release/$target.exe"
             if (!(Test-Path $exe)) {
               $exe = (Get-ChildItem -Recurse build -Filter "$target.exe" | Select-Object -First 1).FullName
             }
             if (!(Test-Path $exe)) { throw "$target.exe not found" }
-            & $exe
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $out = & $exe 2>&1
+            $code = $LASTEXITCODE
+            $out | Add-Content -Path $log
+            $out | ForEach-Object { Write-Output $_ }
+            if ($code -ne 0) { exit $code }
           }
 
       - name: Package Studio (Windows x86_64)
@@ -258,6 +308,19 @@ jobs:
           & "$env:QT_ROOT_DIR\bin\windeployqt.exe" --release --no-translations --no-opengl-sw --no-system-d3d-compiler "$pkg\fbr_studio.exe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path "$pkg\*" -DestinationPath "dist/flashreborn-studio-windows-x86_64.zip" -Force
+
+      - name: Report errors (annotations)
+        if: failure()
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP "fbr-ci.log"
+          if (Test-Path $log) {
+            $lines = Get-Content $log
+            $hits = $lines | Select-String -Pattern "error|fatal|failed|not found|cannot|LNK[0-9]+|C[0-9]{4}" | Select-Object -Last 12
+            foreach ($h in $hits) { Write-Output ("::error::" + ($h.Line.Trim())) }
+            foreach ($l in ($lines | Select-Object -Last 10)) { Write-Output ("::error::tail: " + $l.Trim()) }
+          } else {
+            Write-Output "::error::No build log captured"
+          }
 
       - uses: actions/upload-artifact@v4
         with:
@@ -295,23 +358,29 @@ jobs:
 
       - name: Configure and build (release)
         run: |
-          xmake f -y -m release --qt="$QT_ROOT_DIR"
-          xmake -j3
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          xmake f -y -m release --qt="$QT_ROOT_DIR" 2>&1 | tee "$LOG"
+          xmake -j3 2>&1 | tee -a "$LOG"
 
       - name: Build test binaries
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
           for target in test_core test_scripting test_plugins test_export; do
-            xmake -j3 "$target"
+            xmake -j3 "$target" 2>&1 | tee -a "$LOG"
           done
 
       - name: Run tests
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/fbr-ci.log"
           BIN_DIR=$(dirname "$(find build -type f -name test_core | head -n 1)")
           test -n "$BIN_DIR"
-          "$BIN_DIR/test_core"
-          "$BIN_DIR/test_scripting"
-          "$BIN_DIR/test_plugins"
-          "$BIN_DIR/test_export"
+          "$BIN_DIR/test_core" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_scripting" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_plugins" 2>&1 | tee -a "$LOG"
+          "$BIN_DIR/test_export" 2>&1 | tee -a "$LOG"
 
       - name: Package Studio (macOS ${{ matrix.arch }})
         run: |
@@ -326,6 +395,17 @@ jobs:
             BIN=$(find build -type f -name fbr_studio | head -n 1)
             test -n "$BIN"
             zip -j "dist/flashreborn-studio-macos-${{ matrix.arch }}.zip" "$BIN"
+          fi
+
+      - name: Report errors (annotations)
+        if: failure()
+        run: |
+          LOG="$RUNNER_TEMP/fbr-ci.log"
+          if [ -f "$LOG" ]; then
+            grep -inE "error|fatal|failed|undefined reference|not found|cannot" "$LOG" | tail -n 12 | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            tail -n 10 "$LOG" | while IFS= read -r line; do echo "::error::tail: ${line:0:500}"; done
+          else
+            echo "::error::No build log captured"
           fi
 
       - uses: actions/upload-artifact@v4

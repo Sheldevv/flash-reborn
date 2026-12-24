@@ -9,6 +9,8 @@
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
+#include <cctype>
+#include <memory>
 
 namespace fbr::exporting {
 
@@ -171,7 +173,8 @@ public:
 
     ExportResult run(const Project& project, const ExportRequest& request) override {
         ExportResult result;
-        const fs::path runtimeDir = findRuntimeTemplate(request.runtimeDir);
+        std::error_code ec;
+        const fs::path runtimeDir = fs::absolute(findRuntimeTemplate(request.runtimeDir), ec);
         if (runtimeDir.empty()) {
             result.message = "Haxe runtime template not found. Set FBR_RUNTIME_DIR to the runtime/haxe folder of Flash: Reborn.";
             return result;
@@ -190,8 +193,9 @@ public:
             target = &fallback;
         }
 
-        const fs::path exportDir = request.outputDir / (safeFileStem(project.meta.name) + "-" + safeFileStem(target->platform));
-        std::error_code ec;
+        // Absolute paths keep "cd <exportDir> && ..." and the build log path correct
+        // when the caller passes a relative output directory.
+        const fs::path exportDir = fs::absolute(request.outputDir, ec) / (safeFileStem(project.meta.name) + "-" + safeFileStem(target->platform));
         fs::create_directories(exportDir, ec);
         result.outputPath = exportDir;
         result.log.push_back("Runtime template: " + runtimeDir.generic_string());
@@ -306,7 +310,7 @@ public:
         const std::string limeTarget = limeTargetFor(*target);
         const fs::path buildLog = exportDir / "build.log";
         std::string command = "cd \"" + exportDir.generic_string() + "\" && haxelib run lime build " + limeTarget +
-                              " > \"" + buildLog.generic_string() + "\" 2>&1";
+                              " > build.log 2>&1";
         result.log.push_back("Running: haxelib run lime build " + limeTarget);
         int status = std::system(command.c_str());
         std::string logText;
@@ -345,8 +349,9 @@ public:
             return result;
         }
         std::error_code ec;
-        fs::create_directories(request.outputDir, ec);
-        const fs::path packagePath = request.outputDir / (safeFileStem(project.meta.name) + ".fbrpkg");
+        const fs::path outDir = fs::absolute(request.outputDir, ec);
+        fs::create_directories(outDir, ec);
+        const fs::path packagePath = outDir / (safeFileStem(project.meta.name) + ".fbrpkg");
         std::string error;
         if (!projectio::packageProject(project, request.fbrPath, packagePath, &error)) {
             result.message = "Packaging failed: " + error;

@@ -7,6 +7,7 @@
 #include <cmath>
 #include <limits>
 #include <utility>
+#include <cstdint>
 
 namespace fbr::runtime {
 

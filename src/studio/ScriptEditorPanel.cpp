@@ -18,6 +18,7 @@
 #include <QVBoxLayout>
 
 #include <set>
+#include <algorithm>
 
 namespace fbr::studio {
 
