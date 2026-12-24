@@ -11,10 +11,18 @@ add_rules("mode.debug", "mode.release")
 if is_mode("debug") then
     set_symbols("debug")
     set_optimize("none")
+    if is_plat("windows") then
+        set_runtimes("MDd")
+    end
 else
     set_symbols("hidden")
     set_strip("all")
     set_optimize("fast")
+    if is_plat("windows") then
+        -- Qt's MSVC libraries use the dynamic CRT; a static (/MT) runtime causes
+        -- LNK2038 RuntimeLibrary mismatches when linking.
+        set_runtimes("MD")
+    end
 end
 
 local function fbr_warnings()
