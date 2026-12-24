@@ -124,12 +124,32 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        id: upload_studio
+        continue-on-error: true
+        with:
+          name: flashreborn-studio-linux-x86_64
+          path: dist/flashreborn-studio-linux-x86_64.tar.gz
+          if-no-files-found: error
+
+      - name: Retry Studio artifact upload
+        if: steps.upload_studio.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
           name: flashreborn-studio-linux-x86_64
           path: dist/flashreborn-studio-linux-x86_64.tar.gz
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
+        id: upload_web
+        continue-on-error: true
+        with:
+          name: flashreborn-web-html5
+          path: dist/flashreborn-web-html5.zip
+          if-no-files-found: error
+
+      - name: Retry web artifact upload
+        if: steps.upload_web.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
           name: flashreborn-web-html5
           path: dist/flashreborn-web-html5.zip
@@ -223,6 +243,16 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        id: upload_artifact
+        continue-on-error: true
+        with:
+          name: flashreborn-studio-linux-arm64
+          path: dist/flashreborn-studio-linux-arm64.tar.gz
+          if-no-files-found: error
+
+      - name: Retry Studio artifact upload
+        if: steps.upload_artifact.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
           name: flashreborn-studio-linux-arm64
           path: dist/flashreborn-studio-linux-arm64.tar.gz
@@ -323,6 +353,16 @@ jobs:
           }
 
       - uses: actions/upload-artifact@v4
+        id: upload_artifact
+        continue-on-error: true
+        with:
+          name: flashreborn-studio-windows-x86_64
+          path: dist/flashreborn-studio-windows-x86_64.zip
+          if-no-files-found: error
+
+      - name: Retry Studio artifact upload
+        if: steps.upload_artifact.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
           name: flashreborn-studio-windows-x86_64
           path: dist/flashreborn-studio-windows-x86_64.zip
@@ -409,6 +449,16 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        id: upload_artifact
+        continue-on-error: true
+        with:
+          name: flashreborn-studio-macos-${{ matrix.arch }}
+          path: dist/flashreborn-studio-macos-${{ matrix.arch }}.zip
+          if-no-files-found: error
+
+      - name: Retry Studio artifact upload
+        if: steps.upload_artifact.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
           name: flashreborn-studio-macos-${{ matrix.arch }}
           path: dist/flashreborn-studio-macos-${{ matrix.arch }}.zip
@@ -432,6 +482,15 @@ jobs:
       contents: write
     steps:
       - name: Download build artifacts
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Retry artifact download
+        if: steps.download.outcome == 'failure'
         uses: actions/download-artifact@v4
         with:
           path: dist
