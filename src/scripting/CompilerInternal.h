@@ -2,11 +2,11 @@
 
 // Shared helpers for the visual scripting compilers. This header is private to src/scripting.
 
+#include "flashreborn/core/NumberFormat.h"
 #include "flashreborn/scripting/VisualScriptCompile.h"
 
 #include <algorithm>
 #include <cctype>
-#include <charconv>
 #include <cmath>
 #include <string>
 #include <vector>
@@ -73,17 +73,15 @@ inline std::vector<std::string> splitList(const std::string& text) {
 inline std::string formatNumber(double value) {
     if (!std::isfinite(value)) return "0";
     if (value == 0.0) return "0";
-    char buffer[64];
-    auto result = std::to_chars(buffer, buffer + sizeof(buffer), value);
-    if (result.ec != std::errc()) return "0";
-    return std::string(buffer, result.ptr);
+    std::string text = numfmt::formatDouble(value);
+    return text.empty() ? "0" : text;
 }
 
 inline bool parseDoubleLiteral(const std::string& text, double& out) {
     std::string t = trim(text);
     if (t.empty()) return false;
     double value = 0.0;
-    auto result = std::from_chars(t.data(), t.data() + t.size(), value);
+    auto result = numfmt::parseDouble(t.data(), t.data() + t.size(), value);
     if (result.ec != std::errc() || result.ptr != t.data() + t.size()) return false;
     if (!std::isfinite(value)) return false;
     out = value;

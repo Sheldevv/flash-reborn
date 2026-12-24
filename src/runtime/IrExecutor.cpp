@@ -1,9 +1,9 @@
 #include "flashreborn/runtime/IrExecutor.h"
 
+#include "flashreborn/core/NumberFormat.h"
 #include "flashreborn/core/Types.h"
 
 #include <algorithm>
-#include <charconv>
 #include <cmath>
 #include <limits>
 #include <utility>
@@ -14,10 +14,8 @@ namespace fbr::runtime {
 std::string Value::numberToString(double v) {
     if (!std::isfinite(v)) return "0";
     if (v == 0.0) return "0";
-    char buffer[64];
-    auto result = std::to_chars(buffer, buffer + sizeof(buffer), v);
-    if (result.ec != std::errc()) return "0";
-    return std::string(buffer, result.ptr);
+    std::string text = numfmt::formatDouble(v);
+    return text.empty() ? "0" : text;
 }
 
 namespace {
@@ -168,7 +166,7 @@ void IrExecutor::update(double deltaSeconds) {
             // Accept a plain number literal only; anything else is a script authoring error.
             const char* begin = text.data();
             const char* end = begin + text.size();
-            auto parsed = std::from_chars(begin, end, interval);
+            auto parsed = numfmt::parseDouble(begin, end, interval);
             bool valid = parsed.ec == std::errc() && parsed.ptr == end && std::isfinite(interval) && interval > 0.0;
             if (!valid) {
                 if (i < timerErrorsReported_.size() && !timerErrorsReported_[i]) {

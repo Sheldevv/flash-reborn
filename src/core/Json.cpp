@@ -1,6 +1,7 @@
 #include "flashreborn/core/Json.h"
 
-#include <charconv>
+#include "flashreborn/core/NumberFormat.h"
+
 #include <cmath>
 #include <cstdint>
 #include <stdexcept>
@@ -55,10 +56,9 @@ void appendNumber(std::string& out, double value) {
         out += "0";
         return;
     }
-    char buffer[64];
-    auto result = std::to_chars(buffer, buffer + sizeof(buffer), value);
-    if (result.ec == std::errc()) {
-        out.append(buffer, result.ptr);
+    const std::string text = numfmt::formatDouble(value);
+    if (!text.empty()) {
+        out += text;
     } else {
         out += "0";
     }
@@ -363,7 +363,7 @@ private:
             }
         }
         double value = 0.0;
-        auto result = std::from_chars(text_.data() + start, text_.data() + pos_, value);
+        auto result = numfmt::parseDouble(text_.data() + start, text_.data() + pos_, value);
         if (result.ec != std::errc() || result.ptr != text_.data() + pos_) {
             return fail("number is out of range");
         }

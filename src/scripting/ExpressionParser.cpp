@@ -1,7 +1,7 @@
+#include "flashreborn/core/NumberFormat.h"
 #include "flashreborn/scripting/VisualScriptCompile.h"
 
 #include <cctype>
-#include <charconv>
 #include <cstring>
 #include <string>
 
@@ -203,7 +203,7 @@ private:
             }
         }
         double value = 0.0;
-        auto result = std::from_chars(source_.data() + start, source_.data() + pos_, value);
+        auto result = numfmt::parseDouble(source_.data() + start, source_.data() + pos_, value);
         if (result.ec != std::errc() || result.ptr != source_.data() + pos_) {
             return fail("invalid number literal");
         }
